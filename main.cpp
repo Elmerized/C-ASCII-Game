@@ -100,8 +100,6 @@ int main(void) {
         return 1;
     }
 
-
-
     for (int y = 0; y < MAP_H; y++) {
         int found = 0;
         for (int x = 0; x < MAP_W; x++) {
@@ -154,8 +152,9 @@ int main(void) {
             case KEY_SPACE:
                 // add interaction later
                 break;
-            case 27: // Escape key
+            case KEY_ESCAPE: // Escape key
                 printf("\n");
+                printf("Thank you for playing!\n");
                 return 0;
             default:
                 break;
