@@ -16,8 +16,6 @@ typedef enum {
     KEY_UNKNOWN
 } KeyCode;
 
-/* Non-blocking: returns KEY_NONE if no key is waiting,
- * KEY_UP/DOWN/LEFT/RIGHT for arrows, or 0..255 for ASCII/byte keys. */
 static inline int win_read_key(void) {
     if (!_kbhit()) {
         return KEY_NONE;
