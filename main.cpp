@@ -1,87 +1,121 @@
 #include <stdio.h>
+#include <string.h>
 #include <windows.h>
 #include "win_input.h"
+#include "settings.h"
 
+#define MAP_W 7
+#define MAP_H 5
+
+typedef struct {
+    int x;
+    int y;
+    int hp;
+    char glyph[8];
+} Player;
+
+static void draw_map(HANDLE out, COORD origin, const Player *p) {
+    SetConsoleCursorPosition(out, origin);
+
+    for (int y = 0; y < MAP_H; y++) {
+        for (int x = 0; x < MAP_W; x++) {
+            if (x == p->x && y == p->y) {
+                printf("%s", p->glyph);
+            } else {
+                printf(".");
+            }
+        }
+        printf("\n");
+    }
+    fflush(stdout);
+}
 
 int main(void) {
-    printf("Use arrows or 'escape' to quit...\n");
+    HANDLE out = GetStdHandle(STD_OUTPUT_HANDLE);
 
-    // for (;;) {
-    //     int key = win_read_key();
-    //     switch (key) {
-    //         case KEY_NONE:
-    //             Sleep(16);
-    //             break;
-    //         case KEY_UP:
-    //             printf("UP\n");
-    //             break;
-    //         case KEY_DOWN:
-    //             printf("DOWN\n");
-    //             break;
-    //         case KEY_LEFT:
-    //             printf("LEFT\n");
-    //             break;
-    //         case KEY_RIGHT:
-    //             printf("RIGHT\n");
-    //             break;
-    //         case 27:  // Escape key':
-    //             return 0;
-    //         default:
-    //             if (key >= 32 && key < 127) {
-    //                 printf("Char: '%c'\n", (char)key);
-    //             } else {
-    //                 printf("Code: %d\n", key);
-    //             }
-    //             break;
-    //     }
-    // }
+    printf("Use arrow keys to move, 'escape' to quit...\n");
+    fflush(stdout);
 
-    char str[] = "█";
+    CONSOLE_SCREEN_BUFFER_INFO csbi;
+    COORD origin = {0, 1};
+    if (GetConsoleScreenBufferInfo(out, &csbi)) {
+        origin = csbi.dwCursorPosition;
+    }
 
-    int arr[] = {0,0,0,1,0,0,0};
+    Player p;
+    p.hp = PLAYER_MAX_HEALTH;
+    p.x = 0;
+    p.y = 0;
+    snprintf(p.glyph, sizeof(p.glyph), "%s", PLAYER_GLYPH);
 
+    int map[MAP_H][MAP_W] = {
+        {0, 0, 0, 0, 0, 0, 0},
+        {0, 0, 0, 0, 0, 0, 0},
+        {0, 0, 0, 1, 0, 0, 0},
+        {0, 0, 0, 0, 0, 0, 0},
+        {0, 0, 0, 0, 0, 0, 0}
+    };
 
-    int n = sizeof(arr) / sizeof(arr[0]);
-    for (int i = 0; i < n; i++) {
-
-        if (arr[i] == 1) {
-            printf("%s", str);
-        } else {
-            printf(" ");
+    for (int y = 0; y < MAP_H; y++) {
+        int found = 0;
+        for (int x = 0; x < MAP_W; x++) {
+            if (map[y][x] == 1) {
+                p.x = x;
+                p.y = y;
+                found = 1;
+                break;
+            }
+        }
+        if (found) {
+            break;
         }
     }
 
+    draw_map(out, origin, &p);
 
     for (;;) {
         int key = win_read_key();
+        int moved = 0;
+
         switch (key) {
             case KEY_NONE:
                 Sleep(16);
                 break;
             case KEY_UP:
-                printf("UP\n");
-                break;
-            case KEY_DOWN:
-                printf("DOWN\n");
-                break;
-            case KEY_LEFT:
-                printf("LEFT\n");
-                break;
-            case KEY_RIGHT:
-                printf("RIGHT\n");
-                break;
-            case 27:  // Escape key':
-                return 0;
-            default:
-                if (key >= 32 && key < 127) {
-                    printf("Char: '%c'\n", (char)key);
-                } else {
-                    printf("Code: %d\n", key);
+                if (p.y > 0) {
+                    p.y--;
+                    moved = 1;
                 }
                 break;
+            case KEY_DOWN:
+                if (p.y < MAP_H - 1) {
+                    p.y++;
+                    moved = 1;
+                }
+                break;
+            case KEY_LEFT:
+                if (p.x > 0) {
+                    p.x--;
+                    moved = 1;
+                }
+                break;
+            case KEY_RIGHT:
+                if (p.x < MAP_W - 1) {
+                    p.x++;
+                    moved = 1;
+                }
+                break;
+            case 27: // Escape key
+                printf("\n");
+                return 0;
+            default:
+                break;
+        }
+
+        if (moved) {
+            draw_map(out, origin, &p);
         }
     }
 
-    
     return 0;
 }

@@ -1,0 +1,29 @@
+    // for (;;) {
+    //     int key = win_read_key();
+    //     switch (key) {
+    //         case KEY_NONE:
+    //             Sleep(16);
+    //             break;
+    //         case KEY_UP:
+    //             printf("UP\n");
+    //             break;
+    //         case KEY_DOWN:
+    //             printf("DOWN\n");
+    //             break;
+    //         case KEY_LEFT:
+    //             printf("LEFT\n");
+    //             break;
+    //         case KEY_RIGHT:
+    //             printf("RIGHT\n");
+    //             break;
+    //         case 27:  // Escape key':
+    //             return 0;
+    //         default:
+    //             if (key >= 32 && key < 127) {
+    //                 printf("Char: '%c'\n", (char)key);
+    //             } else {
+    //                 printf("Code: %d\n", key);
+    //             }
+    //             break;
+    //     }
+    // }
