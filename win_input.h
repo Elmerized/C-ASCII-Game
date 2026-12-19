@@ -13,7 +13,8 @@ typedef enum {
     KEY_DOWN,
     KEY_LEFT,
     KEY_RIGHT,
-    KEY_UNKNOWN
+    KEY_UNKNOWN,
+    KEY_SPACE
 } KeyCode;
 
 static inline int win_read_key(void) {
@@ -29,6 +30,7 @@ static inline int win_read_key(void) {
             case 80: return KEY_DOWN;
             case 75: return KEY_LEFT;
             case 77: return KEY_RIGHT;
+            case 32: return KEY_SPACE;
             default: return KEY_UNKNOWN;
         }
     }

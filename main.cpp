@@ -49,9 +49,9 @@ int main(void) {
     snprintf(p.glyph, sizeof(p.glyph), "%s", PLAYER_GLYPH);
 
     int map[MAP_H][MAP_W] = {
+        {1, 0, 0, 0, 0, 0, 0},
         {0, 0, 0, 0, 0, 0, 0},
         {0, 0, 0, 0, 0, 0, 0},
-        {0, 0, 0, 1, 0, 0, 0},
         {0, 0, 0, 0, 0, 0, 0},
         {0, 0, 0, 0, 0, 0, 0}
     };
@@ -104,6 +104,9 @@ int main(void) {
                     p.x++;
                     moved = 1;
                 }
+                break;
+            case KEY_SPACE:
+                // add interaction later
                 break;
             case 27: // Escape key
                 printf("\n");
